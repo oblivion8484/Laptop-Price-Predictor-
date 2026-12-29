@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laptop Price Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="logo">💻</span> PriceScope</div>
+    <nav>
+      <a href="index.html" class="active">Predictor</a>
+      <a href="about.html">About the Project</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>What should your next laptop <span class="gradient-text">actually cost?</span></h1>
+      <p>Describe the laptop you have in mind. Get a price estimate, the closest real matches and shopping links in seconds.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>Your specifications</h2>
+      <p class="muted">
+        Fill at least <strong id="minFields">3</strong> fields. Pick a suggestion or type your own value.
+      </p>
+
+      <form id="form" novalidate>
+        <div id="fields"></div>
+
+        <div class="group-title">Budget</div>
+        <div class="grid">
+          <label class="field">
+            <span><span class="ico">💰</span>Maximum budget (INR)<em>optional</em></span>
+            <input type="text" name="Budget" placeholder="e.g. 60000, 60k or 0.6 lakh" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="progress">
+          <div class="progress-top" id="progressTop">
+            <span id="counter">0 / 3 required fields filled</span>
+            <span>Product doesn't count</span>
+          </div>
+          <div class="bar"><i id="barFill"></i></div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn">Predict &amp; Recommend</button>
+          <button type="button" id="resetBtn" class="secondary">Clear</button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="card" id="predictionCard">
+        <h2><span class="dot"></span>Predicted price</h2>
+        <div id="prediction"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="dot"></span>Top similar laptops</h2>
+        <p id="matchNote" class="muted"></p>
+        <div id="matches" class="matches"></div>
+      </div>
+
+      <div class="card" id="searchCard">
+        <h2><span class="dot"></span>Search links from your specifications</h2>
+        <div id="search"></div>
+        <p class="muted small">Links open marketplace search results: no guaranteed matches, live prices or availability.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Prices are model estimates and recorded dataset prices, not live market prices.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
